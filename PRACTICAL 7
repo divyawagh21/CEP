@@ -1,0 +1,22 @@
+import java.io.*;
+
+public class FileHandlingDemo {
+    public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("sample.txt");
+            fw.write("This is a sample file.\nFile handling in Java is easy!");
+            fw.close();
+            System.out.println("File written successfully.");
+
+            BufferedReader br = new BufferedReader(new FileReader("sample.txt"));
+            String line;
+            System.out.println("Reading file content:");
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+            br.close();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
